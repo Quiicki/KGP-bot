@@ -1,0 +1,54 @@
+name: Update bot config
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "bot-roles or roles"
+        required: true
+        type: choice
+        options:
+          - bot-roles
+          - roles
+      payload:
+        description: "JSON string"
+        required: true
+        type: string
+      actor:
+        description: "Discord user tag/id"
+        required: false
+        type: string
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and write JSON
+        shell: bash
+        run: |
+          node -e '
+            const target = process.env.TARGET;
+            const parsed = JSON.parse(process.env.PAYLOAD);
+            if (!parsed || typeof parsed !== "object") throw new Error("Invalid JSON");
+            const fs = require("fs");
+            const file = target === "roles" ? "config/roles.json" : "config/bot-roles.json";
+            fs.writeFileSync(file, JSON.stringify(parsed, null, 2) + "\n", "utf8");
+          '
+        env:
+          TARGET: ${{ inputs.target }}
+          PAYLOAD: ${{ inputs.payload }}
+      - name: Commit changes
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add config/
+          if git diff --staged --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          git commit -m "chore(config): update ${{ inputs.target }} (${{ inputs.actor || 'panel' }})"
+          git push
