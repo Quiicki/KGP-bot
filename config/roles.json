@@ -1,0 +1,89 @@
+{
+  "title": "Hierarchia",
+  "footer": "Automatycznie aktualizowana hierarchia",
+  "sections": [
+    {
+      "name": "MINISTERSTWO",
+      "roles": [
+        { "id": "1575291316341047507", "label": "Minister Spraw Wewnętrznych i Administracji", "emoji": "" },
+        { "id": "1575291317947474092", "label": "Minister Sprawiedliwości", "emoji": "" },
+        { "id": "1575291318559580274", "label": "Sekretarz Stanu", "emoji": "" },
+        { "id": "1575291317687427163", "label": "Inspektor Nadzoru Wewnętrznego", "emoji": "" }
+      ]
+    },
+    {
+      "name": "PROKURATURA",
+      "roles": [
+        { "id": "1575291714535424022", "label": "Prokurator Generalny", "emoji": "" },
+        { "id": "1575291717844734063", "label": "Prokurator", "emoji": "" }
+      ]
+    },
+    {
+      "name": "Zarząd KGP",
+      "roles": [
+        { "id": "1575290758284447855", "label": "Komendant Główny Policji", "emoji": "" },
+        { "id": "1575291285865111593", "label": "Z-ca Komendanta", "emoji": "" },
+        { "id": "1575291313622880388", "label": "II Z-ca Komendanta", "emoji": "" },
+        { "id": "1575291714296357025", "label": "Dr. Sztabu Policji", "emoji": "" }
+      ]
+    },
+    {
+      "name": "Naczelnictwo",
+      "roles": [
+        { "id": "1575290758892625930", "label": "Dowódca \"SPKP\"", "emoji": "" },
+        { "id": "1575291314918920294", "label": "Z-ca Dowódcy \"SPKP\"", "emoji": "" },
+        { "id": "1575291316894572674", "label": "Dowódca \"WP\"", "emoji": "" },
+        { "id": "1575296339963678862", "label": "Z-ca Dowódcy \"WP\"", "emoji": "" },
+        { "id": "1575291717010329792", "label": "Naczelnik \"WRD\"", "emoji": "" },
+        { "id": "1575296339401506936", "label": "Z-ca Naczelnika \"WRD\"", "emoji": "" }
+      ]
+    },
+    {
+      "name": "Korpus Generałów Policji",
+      "roles": [
+        { "id": "1575291718990041211", "label": "Generalny Inspektor Policji", "emoji": "" },
+        { "id": "1575295018326040806", "label": "Nadinspektor Policji", "emoji": "" }
+      ]
+    },
+    {
+      "name": "Korpus Oficerów Starszych",
+      "roles": [
+        { "id": "1575291719489028247", "label": "Inspektor", "emoji": "" },
+        { "id": "1575295020292907038", "label": "Młodszy Inspektor", "emoji": "" },
+        { "id": "1575291718289588277", "label": "Podinspektor", "emoji": "" }
+      ]
+    },
+    {
+      "name": "Korpus Oficerów Młodszych",
+      "roles": [
+        { "id": "1575295768406003904", "label": "Nadkomisarz", "emoji": "" },
+        { "id": "1575295767420211322", "label": "Komisarz", "emoji": "" },
+        { "id": "1575295769160847391", "label": "Podkomisarz", "emoji": "" }
+      ]
+    },
+    {
+      "name": "Korpus Aspirantów",
+      "roles": [
+        { "id": "1575295066279383141", "label": "Aspirant Sztabowy", "emoji": "" },
+        { "id": "1575295067143544852", "label": "Starszy Aspirant", "emoji": "" },
+        { "id": "1575295067646595134", "label": "Aspirant", "emoji": "" },
+        { "id": "1575295065591652483", "label": "Młodszy Aspirant", "emoji": "" }
+      ]
+    },
+    {
+      "name": "Korpus Podoficerów",
+      "roles": [
+        { "id": "1575295019613425744", "label": "Sierżant Sztabowy", "emoji": "" },
+        { "id": "1575295068468940936", "label": "Starszy Sierżant", "emoji": "" },
+        { "id": "1575295770330931252", "label": "Sierżant", "emoji": "" }
+      ]
+    },
+    {
+      "name": "Korpus Szeregowych",
+      "roles": [
+        { "id": "1575295769873875197", "label": "Starszy Posterunkowy", "emoji": "" },
+        { "id": "1575295771778089011", "label": "Posterunkowy", "emoji": "" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "reviewerRoleId": "1579984945580089505",
+  "applicantBlockRoleId": "1575307023325728859",
+  "panelCommand": "!rekrutacja",
+  "questionTimeoutMs": 600000,
+  "panel": {
+    "title": "━━━ 『 KOMENDA POLICJI | CENTRUM REKRUTACJI 』 ━━━",
+    "description": "━━━ 『 📑 BIURO NABORU KADR KGP 』 ━━━\n◂ **Oficjalny System Rekrutacji**\n> • **Zakres:** Wstąp w szeregi Policji. Wybierz interesujący Cię pion z listy poniżej i przejdź do wypełnienia wniosku kwalifikacyjnego.",
+    "color": "#5b2c6f",
+    "fields": [
+      {
+        "name": "━━━ 『 📌 KRYTERIA PRZYJĘCIA 』 ━━━",
+        "value": "◂ **Wymagania wobec kandydata**\n> • Bardzo dobra znajomość regulaminu serwera oraz zasad RP\n> • Wysoka kultura osobista, opanowanie i brak odklejek\n> • Sprawny mikrofon bez uciążliwych szumów\n> • Regularna aktywność podczas pełnienia służby\n> • Umiejętność działania w zespole i wykonywania poleceń\n> • Podanie wyłącznie prawdziwych danych w formularzu",
+        "inline": false
+      },
+      {
+        "name": "━━━ 『 🏛 DOSTĘPNE PIONY SŁUŻBOWE 』 ━━━",
+        "value": "◂ **Wybór jednostki**\n> • **SPKP** — Samodzielny Pododdział Kontrterrorystyczny\n> • **WPI** — Wydział Patrolowo-Interwencyjny\n> • **WRD** — Wydział Ruchu Drogowego",
+        "inline": false
+      },
+      {
+        "name": "━━━ 『 ⚠️ ZASADY PROCEDURY 』 ━━━",
+        "value": "◂ **Ważne informacje**\n> • Czas rozpatrzenia wniosku przez Komisję: **do 72 godzin**.\n> • Obowiązuje zakaz składania kilku podań jednocześnie.\n> • Pingowanie członków Komisji Rekrutacyjnej skutkuje odrzuceniem podania.\n> • Wnioski niespełniające wymogów formalnych są zamykane bez rozpatrzenia.\n> • Wysłanie zgłoszenia jest równoznaczne z akceptacją regulaminu naboru.",
+        "inline": false
+      },
+      {
+        "name": "━━━ 『 📥 ROZPOCZĘCIE REKRUTACJI 』 ━━━",
+        "value": "◂ **Złóż wniosek**\n> • Rozwiń poniższe menu, wybierz docelową jednostkę i uzupełnij formularz.\n> • Powodzenia podczas procesu selekcji.",
+        "inline": false
+      }
+    ],
+    "footer": "Dokonaj wyboru",
+    "placeholder": "Dokonaj wyboru"
+  },
+  "divisions": {
+    "SPKP": {
+      "label": "SPKP",
+      "emoji": "🔫",
+      "channelId": "1575311408780939446",
+      "acceptedRoleId": "1575296342295576750",
+      "color": "#5865f2",
+      "enabled": true,
+      "questions": [
+        "Jaki jest Twój dokładny nick po @ i wyświetlany na Roblox?",
+        "Jakie jest Twoje ID dowodu?",
+        "Rozwiń skrót SPKP i opisz, czym zajmuje się ta jednostka.",
+        "Posiadasz gamepass Undercover / S.E.K.?",
+        "Ile masz XP w policji?",
+        "Czy masz doświadczenie w policji frakcyjnej? Jeśli tak, podaj jednostkę (np. SPKP, WPI, WRD), staż i rangę.",
+        "Jakie są Twoje główne obowiązki podczas pełnienia służby?",
+        "Czy możesz udać się na patrol jednoosobowy?",
+        "Jak oceniasz swoją umiejętność pracy w zespole?",
+        "Otrzymujesz zgłoszenie o ataku w banku z przetrzymywanym zakładnikiem. Opisz krok po kroku swoje działania.",
+        "Rozwiń i wyjaśnij następujące skróty: RDM, NZ, FRP, ŚPB, KGP, oraz wytłumacz co dokładnie zalicza się do ŚPB.",
+        "Opisz przebieg przesłuchania. (możesz wybrać czego dotyczy)",
+        "Podczas negocjacji napastnik stawia nierealne żądania, cały czas celując do zakładnika. Jak reagujesz?",
+        "W Jakim wypadku, możesz sięgnąć po ostrą amunicję?",
+        "Jak zareagujesz na krytykę przełożonego?"
+      ]
+    },
+    "WPI": {
+      "label": "WPI",
+      "emoji": "🛡️",
+      "channelId": "1575314435218612404",
+      "acceptedRoleId": "1575301875207766116",
+      "color": "#3498db",
+      "enabled": true,
+      "questions": [
+        "Jaki jest Twój dokładny nick po @ i wyświetlany na Roblox?",
+        "Jakie jest Twoje ID dowodu?",
+        "Jakie są główne zadania patrolu WPI podczas codziennej służby?",
+        "Jak wygląda Twoja reakcja podczas rutynowego legitymowania, gdy osoba jest agresywna słownie?",
+        "Kiedy podejmujesz decyzję o wezwaniu wsparcia na miejsce interwencji?",
+        "Jak reagujesz na zakłócanie porządku publicznego w miejscu publicznym?",
+        "Jakie zasady obowiązują Cię podczas kontroli pieszych lub osób znajdujących się pod wpływem alkoholu/środków odurzających?",
+        "W jakich sytuacjach stosujesz środki przymusu bezpośredniego zgodnie z zasadami RP?",
+        "Jak prowadzisz komunikację i meldunki radiowe podczas zwykłego patrolu i podczas interwencji?",
+        "Dlaczego chcesz służyć w Wydziale Patrolowo-Interwencyjnym i jak oceniasz swoją dyspozycyjność?"
+      ]
+    },
+    "WRD": {
+      "label": "WRD",
+      "emoji": "🚔",
+      "channelId": "1575314362741030942",
+      "acceptedRoleId": "1575301876730167376",
+      "color": "#f1c40f",
+      "enabled": true,
+      "questions": [
+        "Jaki jest Twój dokładny nick po @ i wyświetlany na Roblox?",
+        "Jakie jest Twoje ID dowodu?",
+        "Jak prawidłowo i bezpiecznie przeprowadzasz kontrolę prędkości?",
+        "Jakie czynności wykonujesz po zatrzymaniu pojazdu do kontroli drogowej?",
+        "Jak zabezpieczasz miejsce kolizji lub wypadku drogowego, aby uniknąć wtórnych zdarzeń?",
+        "Jakie wykroczenia drogowe uważasz za najbardziej niebezpieczne i jak na nie reagujesz?",
+        "Jak zachowujesz się, gdy kierowca próbuje uciekać lub odmawia wykonania poleceń?",
+        "Jakie dokumenty i informacje weryfikujesz podczas kontroli kierowcy oraz pojazdu?",
+        "Jak kierujesz ruchem w przypadku awarii sygnalizacji świetlnej lub blokady drogi?",
+        "Dlaczego wybierasz WRD i jak oceniasz swoją znajomość przepisów ruchu drogowego oraz dyspozycyjność?"
+      ]
+    }
+  }
+}
