@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sekretarka KGP — Panel konfiguracji</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 960px; margin: 24px auto; padding: 0 16px; background: #0f172a; color: #e2e8f0; }
+    select, textarea, button, input { font: inherit; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; padding: 8px 12px; }
+    textarea { width: 100%; min-height: 340px; font-family: ui-monospace, monospace; margin-top: 12px; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+    button { cursor: pointer; background: #2563eb; border-color: #3b82f6; }
+    button.secondary { background: #334155; border-color: #475569; }
+    .status { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: #1e293b; }
+  </style>
+</head>
+<body>
+  <h1>Panel konfiguracji — Sekretarka KGP</h1>
+  <div class="row">
+    <label for="fileSelect">Plik:</label>
+    <select id="fileSelect">
+      <option value="bot-roles">config/bot-roles.json</option>
+      <option value="roles">config/roles.json</option>
+    </select>
+    <button id="reloadBtn" class="secondary" type="button">Wczytaj z GitHuba</button>
+    <button id="formatBtn" class="secondary" type="button">Formatuj JSON</button>
+    <button id="copyBtn" type="button">Kopiuj JSON</button>
+  </div>
+  <textarea id="editor" spellcheck="false"></textarea>
+  <div id="status" class="status">Gotowe.</div>
+  <script src="./app.js"></script>
+</body>
+</html>
