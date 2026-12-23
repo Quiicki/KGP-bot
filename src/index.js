@@ -1,4 +1,5 @@
 require('dotenv').config();
+const { refreshConfigs, getConfigs, store: configStore } = require("./configStore");
 const fs = require('node:fs');
 const path = require('node:path');
 const {
@@ -106,7 +107,31 @@ const DEFAULT_BOT_ROLES = {
     '1575290757550575726',
     '1575290757047390300'
   ]
+  
 };
+function getBotRoles() {
+  try {
+    const { botRoles } = getConfigs();
+    return {
+      ...DEFAULT_BOT_ROLES,
+      ...(botRoles || {}),
+      dismissalKeepRoleIds: Array.isArray(botRoles?.dismissalKeepRoleIds)
+        ? botRoles.dismissalKeepRoleIds
+        : DEFAULT_BOT_ROLES.dismissalKeepRoleIds,
+      corpsRoleIds: Array.isArray(botRoles?.corpsRoleIds)
+        ? botRoles.corpsRoleIds
+        : DEFAULT_BOT_ROLES.corpsRoleIds,
+      rankRoleIds: Array.isArray(botRoles?.rankRoleIds)
+        ? botRoles.rankRoleIds
+        : DEFAULT_BOT_ROLES.rankRoleIds,
+      departmentRoleIds: Array.isArray(botRoles?.departmentRoleIds)
+        ? botRoles.departmentRoleIds
+        : DEFAULT_BOT_ROLES.departmentRoleIds,
+    };
+  } catch {
+    return DEFAULT_BOT_ROLES;
+  }
+}
 
 const REPORT_TEMPLATES = {
   default: {
@@ -234,6 +259,9 @@ function saveBotRolesConfig(nextConfig) {
   fs.mkdirSync(path.dirname(botRolesPath), { recursive: true });
   fs.writeFileSync(botRolesPath, JSON.stringify(normalized, null, 2), 'utf8');
   botRolesConfig = normalized;
+  if (configStore && typeof configStore === 'object') {
+    configStore.botRoles = normalized;
+  }
   return normalized;
 }
 
@@ -813,6 +841,14 @@ function normalizeRoleConfig(rawConfig) {
 }
 
 function loadRoleConfig() {
+  try {
+    const { roles } = getConfigs();
+    if (roles && typeof roles === 'object' && Array.isArray(roles.sections)) {
+      return normalizeRoleConfig(roles);
+    }
+  } catch {
+    // Fallback na lokalny plik, jeśli zdalna konfiguracja nie jest jeszcze załadowana
+  }
   const raw = JSON.parse(fs.readFileSync(configPath, 'utf8'));
   return normalizeRoleConfig(raw);
 }
@@ -820,6 +856,9 @@ function loadRoleConfig() {
 function saveRoleConfig(data) {
   const normalized = normalizeRoleConfig(data);
   fs.writeFileSync(configPath, JSON.stringify(normalized, null, 2), 'utf8');
+  if (configStore && typeof configStore === 'object') {
+    configStore.roles = normalized;
+  }
 }
 
 function findConfiguredRoleLabel(roleId) {
@@ -2755,14 +2794,18 @@ client.on(Events.InteractionCreate, async interaction => {
         if (!acquireLock(lockKey)) return interaction.reply({ content: 'Trwa przeładowywanie...', ephemeral: true });
         try {
           await interaction.deferReply({ ephemeral: true });
-          loadBotRolesConfig();
+          const meta = await refreshConfigs().catch((err) => {
+            console.warn('[config] Błąd zdalnego przeładowania, używam lokalnego:', err.message);
+            return { botRolesSource: 'local', rolesSource: 'local' };
+          });
+          botRolesConfig = getBotRoles();
           const reloadedConfig = loadRoleConfig();
           const guild = await client.guilds.fetch(process.env.GUILD_ID);
           await guild.roles.fetch();
           await guild.members.fetch();
           state.membersFetched = true;
           await updateHierarchy(client, false, state);
-          return interaction.editReply({ content: `Przeładowano konfigurację (${reloadedConfig.sections.length} sekcji).` });
+          return interaction.editReply({ content: `Przeładowano konfigurację (${reloadedConfig.sections.length} sekcji). Źródła: bot-roles=\`${meta.botRolesSource}\`, roles=\`${meta.rolesSource}\`.` });
         } finally { releaseLock(lockKey); }
       }
 
@@ -3412,4 +3455,31 @@ client.on(Events.GuildMemberRemove, async member => {
   await updateHierarchy(client, false, state).catch(() => {});
 });
 
-client.login(process.env.DISCORD_TOKEN);
+const REFRESH_INTERVAL_MS = 10 * 60 * 1000; // 10 minut
+
+async function startBot() {
+  try {
+    const meta = await refreshConfigs();
+    console.log('[config] Załadowano przy starcie:', meta);
+  } catch (err) {
+    console.warn('[config] Błąd startowego refreshConfigs, używam lokalnego:', err.message);
+  }
+  botRolesConfig = getBotRoles();
+
+  setInterval(async () => {
+    try {
+      const meta = await refreshConfigs();
+      botRolesConfig = getBotRoles();
+      console.log('[config] Odświeżono:', meta);
+    } catch (err) {
+      console.error('[config] Błąd okresowego odświeżania:', err.message);
+    }
+  }, REFRESH_INTERVAL_MS);
+
+  await client.login(process.env.DISCORD_TOKEN);
+}
+
+startBot().catch((err) => {
+  console.error('[boot] Krytyczny błąd startu:', err);
+  process.exit(1);
+});
